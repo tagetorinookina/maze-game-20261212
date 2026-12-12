@@ -1,0 +1,30 @@
+[
+    {
+        "description": "Cover: full 21x21 Verdigris maze mid-run \u2014 player with trail, key claimed, EXIT door, coins, spike traps, portals, one-way arrows, barred gate, the Warden behind, hint route dashed to the exit, HUD and explored minimap.",
+        "file": "01-cover.png",
+        "height": 800,
+        "query": "?shot=cover&seed=emberdeep-cover-1",
+        "width": 1280
+    },
+    {
+        "description": "Title screen with Play / Daily / Endless, 12-depth level select with stars and locks, controls and legend over a live maze backdrop.",
+        "file": "02-title.png",
+        "height": 800,
+        "query": "?shot=title&seed=emberdeep-cover-1",
+        "width": 1280
+    },
+    {
+        "description": "Depth 10 Crimson Furnace: lantern fog radius in a 27x27 maze, key claimed, minimap showing only explored cells.",
+        "file": "03-fog.png",
+        "height": 800,
+        "query": "?shot=fog&seed=emberdeep-fog-1",
+        "width": 1280
+    },
+    {
+        "description": "Clear screen: three stars, time vs par, steps, coins, Next depth button, confetti over the maze at the open EXIT.",
+        "file": "04-win.png",
+        "height": 800,
+        "query": "?shot=win&seed=emberdeep-win-1",
+        "width": 1280
+    }
+]
