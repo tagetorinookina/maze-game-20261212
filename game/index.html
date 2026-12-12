@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMBERDEEP — Lantern Maze</title>
+<meta name="description" content="A lantern-lit procedural maze: find the golden key, dodge traps and the Warden, and escape through the locked EXIT door.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <main id="stage">
+    <canvas id="game-canvas" width="900" height="800" aria-label="Emberdeep maze game canvas"></canvas>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <section id="title-screen" class="overlay">
+      <div class="title-card">
+        <p class="eyebrow">A LANTERN MAZE IN TWELVE DEPTHS</p>
+        <h1>EMBER<span>DEEP</span></h1>
+        <p class="tagline">Find the golden key. Open the locked EXIT door.<br>
+          Mind the spikes, ride the portals — and do not let the Warden catch you.</p>
+        <div class="title-actions">
+          <button id="play-button" class="primary">▶ Play</button>
+          <button id="daily-button">☀ Daily Challenge</button>
+          <button id="endless-button">∞ Endless Descent</button>
+        </div>
+        <h2>Choose a depth</h2>
+        <div id="level-grid" aria-label="Level select"></div>
+        <div class="how-to">
+          <div><strong>Move</strong><span>Arrow keys / WASD · click a cell · swipe</span></div>
+          <div><strong>Hint</strong><span>H — lantern shows the route (limited)</span></div>
+          <div><strong>Pause</strong><span>P / Esc · Restart R · Mute M</span></div>
+        </div>
+        <div class="legend title-legend">
+          <span><i class="sw key"></i>Golden key</span>
+          <span><i class="sw exit"></i>Locked EXIT</span>
+          <span><i class="sw coin"></i>Coin</span>
+          <span><i class="sw trap"></i>Spike trap +5s</span>
+          <span><i class="sw portal"></i>Portal pair</span>
+          <span><i class="sw warden"></i>The Warden</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="win-screen" class="overlay hidden">
+      <div class="win-card">
+        <p class="eyebrow">YOU ESCAPED THE DEEP</p>
+        <h2 id="win-title">Depth cleared!</h2>
+        <div id="win-stars" aria-label="Star rating"></div>
+        <dl id="win-stats"></dl>
+        <div class="title-actions">
+          <button id="next-button" class="primary">Next depth →</button>
+          <button id="replay-button">↻ Replay</button>
+          <button id="win-menu-button">Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="pause-screen" class="overlay hidden">
+      <div class="win-card small">
+        <h2>Paused</h2>
+        <p class="tagline">The lantern waits with you.</p>
+        <div class="title-actions">
+          <button id="resume-button" class="primary">Resume</button>
+          <button id="pause-restart-button">↻ Restart</button>
+          <button id="pause-menu-button">Menu</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside id="panel">
+    <header>
+      <h1 class="logo">EMBER<span>DEEP</span></h1>
+      <p id="level-label">Depth 1 · Ember Halls</p>
+      <p id="biome-blurb"></p>
+    </header>
+
+    <div id="hud">
+      <div class="hud-cell"><span class="hud-name">⏱ Time</span><strong id="hud-time">00:00.0</strong></div>
+      <div class="hud-cell"><span class="hud-name">★ Par</span><strong id="hud-par">0:45</strong></div>
+      <div class="hud-cell"><span class="hud-name">👣 Steps</span><strong id="hud-steps">0</strong></div>
+      <div class="hud-cell"><span class="hud-name">¢ Coins</span><strong id="hud-coins">0/0</strong></div>
+      <div class="hud-cell wide" id="hud-key-cell"><span class="hud-name">⚿ Key</span><strong id="hud-key">Not found</strong></div>
+      <div class="hud-cell wide"><span class="hud-name">💡 Hints</span><strong id="hud-hints">●●●</strong></div>
+    </div>
+
+    <div id="objective">Objective: find the golden key, then reach the EXIT door.</div>
+
+    <figure id="minimap-wrap">
+      <canvas id="minimap" width="288" height="288" aria-label="Explored map"></canvas>
+      <figcaption>Explored map — it fills in as you walk</figcaption>
+    </figure>
+
+    <div id="controls-bar">
+      <button id="hint-button">💡 Hint (H)</button>
+      <button id="pause-button">⏸ Pause</button>
+      <button id="restart-button">↻ Restart</button>
+      <button id="mute-button">🔊 Sound</button>
+      <button id="menu-button">☰ Menu</button>
+    </div>
+
+    <div class="legend">
+      <span><i class="sw key"></i>Key</span>
+      <span><i class="sw exit"></i>EXIT door</span>
+      <span><i class="sw coin"></i>Coin</span>
+      <span><i class="sw trap"></i>Trap +5s</span>
+      <span><i class="sw portal"></i>Portal</span>
+      <span><i class="sw gate"></i>Gate + switch</span>
+      <span><i class="sw oneway"></i>One-way</span>
+      <span><i class="sw warden"></i>Warden</span>
+    </div>
+
+    <footer>
+      <p><strong>Move</strong> arrows / WASD, click, or swipe. Beat par for ★★★.</p>
+      <p id="generator-note"></p>
+    </footer>
+  </aside>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
